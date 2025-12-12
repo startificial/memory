@@ -198,14 +198,22 @@ volatile_memory/
 │   ├── base.py          # Abstract interface
 │   ├── sqlite.py        # SQLite + sqlite-vss
 │   └── postgres.py      # PostgreSQL + pgvector
-├── engines/             # Processing engines (coming soon)
-│   ├── encoding.py      # Memory creation
-│   ├── retrieval.py     # Recall with contamination
-│   ├── consolidation.py # Sleep/consolidation
-│   └── contamination.py # Recall contamination
-└── integrations/        # Framework integrations (coming soon)
-    ├── langchain.py
-    └── middleware.py
+├── engines/             # Processing engines
+│   ├── encoding.py      # Memory creation with gist extraction
+│   ├── contamination.py # Recall modifies memories
+│   └── consolidation.py # Working → long-term memory transfer
+├── personality/         # Personality system
+│   ├── core.py          # Traits and states
+│   └── dynamics.py      # Momentum and signatures
+├── llm/                 # LLM backend adapters
+│   ├── base.py          # Abstract interfaces + mocks
+│   ├── openai.py        # OpenAI (GPT-4, embeddings)
+│   ├── anthropic.py     # Anthropic (Claude)
+│   └── ollama.py        # Local models via Ollama
+└── integrations/        # Framework integrations
+    ├── base.py          # Abstract middleware
+    ├── langchain.py     # LangChain memory + retriever
+    └── llamaindex.py    # LlamaIndex memory + index
 ```
 
 ## Roadmap
@@ -213,12 +221,12 @@ volatile_memory/
 - [x] Core data structures
 - [x] SQLite storage backend
 - [x] PostgreSQL storage backend
-- [ ] LLM-powered encoding engine (gist extraction, summarization)
-- [ ] Contamination engine (recall modifies memories)
-- [ ] Consolidation engine (working → long-term)
-- [ ] Personality system (traits + states)
-- [ ] LangChain integration
-- [ ] LlamaIndex integration
+- [x] LLM-powered encoding engine (gist extraction, summarization)
+- [x] Contamination engine (recall modifies memories)
+- [x] Consolidation engine (working → long-term)
+- [x] Personality system (traits + states)
+- [x] LangChain integration
+- [x] LlamaIndex integration
 
 ## Contributing
 
