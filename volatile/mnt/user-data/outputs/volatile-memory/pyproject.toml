@@ -1,0 +1,85 @@
+[project]
+name = "volatile-memory"
+version = "0.1.0"
+description = "Human-like memory for AI agents - with decay, contamination, and personality evolution"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Your Name", email = "you@example.com"}]
+keywords = ["ai", "memory", "agents", "llm", "chatbot", "rag", "personality"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# Storage backends
+sqlite = ["sqlite-vss>=0.1.2"]
+postgres = ["psycopg2-binary>=2.9", "pgvector>=0.2"]
+
+# LLM backends
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.18"]
+ollama = ["ollama>=0.1"]
+
+# Framework integrations
+langchain = ["langchain>=0.1"]
+llamaindex = ["llama-index>=0.10"]
+
+# All optional dependencies
+all = [
+    "volatile-memory[sqlite,postgres,openai,anthropic,ollama,langchain]"
+]
+
+# Development dependencies
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+    "mypy>=1.0",
+    "black>=24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/volatile-memory"
+Documentation = "https://volatile-memory.readthedocs.io"
+Repository = "https://github.com/yourusername/volatile-memory"
+Issues = "https://github.com/yourusername/volatile-memory/issues"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+volatile_memory = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]  # Line length handled separately
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

@@ -1,0 +1,12 @@
+[
+  "tests/test_storage.py::TestPostgresStorage::test_save_and_get",
+  "tests/test_storage.py::TestPostgresStorage::test_similarity_search",
+  "tests/test_storage.py::TestSQLiteStorage::test_associated_memories",
+  "tests/test_storage.py::TestSQLiteStorage::test_associations",
+  "tests/test_storage.py::TestSQLiteStorage::test_consolidation",
+  "tests/test_storage.py::TestSQLiteStorage::test_decay",
+  "tests/test_storage.py::TestSQLiteStorage::test_save_and_get_memory",
+  "tests/test_storage.py::TestSQLiteStorage::test_similarity_search",
+  "tests/test_storage.py::TestSQLiteStorage::test_stats",
+  "tests/test_storage.py::TestStorageIntegration::test_full_workflow[sqlite::memory:]"
+]
